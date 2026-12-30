@@ -11,7 +11,7 @@ export async function getMenu(): Promise<MenuRecord[]> {
     dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
     apiVersion: "2026-07-31",
     useCdn: false,
-    token: process.env.SANITY_API_READ_TOKEN,
+    perspective: "published",
   });
   try {
     const menu = await client.fetch<(MenuRecord & { _id: string })[]>(`*[_type == "menuItem" && available != false] | order(category->order asc, name asc) { _id, name, description, price, seasonal, available, "category": category->name }`);

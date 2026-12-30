@@ -29,7 +29,7 @@ export async function GET() {
       dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
       apiVersion: "2026-07-31",
       useCdn: false,
-      token: process.env.SANITY_API_READ_TOKEN,
+      perspective: "published",
     });
     const sync = await client.fetch<SyncStatus | null>(
       `*[_id == "calendar-sync-status"][0]{status,lastSuccessfulAt,sportsCount,communityCount,errorMessage}`,
